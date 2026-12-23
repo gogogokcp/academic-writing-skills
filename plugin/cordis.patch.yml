@@ -1,0 +1,9 @@
+# Bohrium Academic Guard —— DSH bundle patch（插件挂载声明）
+#
+# 统一挂载 1 个宿主插件本体：
+# - 4 个 Agent 原生工具（academic_polish_diff / academic_qa_scan / academic_docx_patch / academic_rule_guide）
+# - 面板通信通道 /bohrium-academic-guard RPC（兼容 Connection RPC 与本地 Web 路由双通道）
+# - 左侧栏「学术审修」入口（sidebar.panellist）与中央双 Tab 工作台面板（✍️ 保真改稿 + 🩺 投稿体检）
+- insert:
+    - id: bohrium-academic-guard
+      name: dsh-bohrium-academic-guard

@@ -1,0 +1,24 @@
+# Remove Defensive Phrasing & Ground Claims Directly
+
+State supported findings, operating conditions, and contributions directly from the manuscript and underlying study records. Match claim strength strictly to the evidence while stripping unwarranted self-deprecation, imagined reviewer rebuttals, and cross-paragraph disclaimer repetition.
+
+## Four-Step Workflow
+
+1. **Lock record-backed boundaries and unfavorable comparisons first**:
+   - Cross-read the underlying study/benchmark records first and lock every **record-supported scope condition (temperature, loading, batch regime, age window, follow-up horizon), sample/cycle cap, statistically non-significant result (`p > 0.05`), unfavorable comparison (e.g., +0.6 percentage-point higher error or -11.8% lower throughput at large batch), calibration/training cost multiplier (e.g., `2.4x`), unexecuted safety/Phase-II test, and explicit next-step plan**.
+   - **Never soften losses or overclaim winners**: Report unfavorable comparisons and baseline figures verbatim—never omit a baseline number or soften a real lag into `"effectively matched."` Never turn lowest error on one metric into an unauthorized deployment recommendation or upgrade observational/tabular patterns into confirmed causal mechanisms.
+2. **Replace straw-man apologies with single-placement positive scope statements**:
+   - Delete opening straw-man disclaimers (*"not a universal panacea or paradigm-shifting silver bullet"*), stacked pseudo-hedges (*"might arguably seem to tentatively suggest"*), and **unmeasured self-sabotaging speculations** absent from the study log (e.g., unlogged impurities, rack airflow, electromagnetic noise, or cosmic-ray bit flips).
+   - Rewrite negative apologies (*"we apologize that we do not cover all hardware"*) into **direct positive conditional scope statements** (*"Evaluations were conducted on ResNet-50 and ViT-B/16 on an NVIDIA A100-40GB GPU at B = 1 and B = 32"*). State each real boundary **once in its proper section**, eliminating repeated opening/closing apologies without adding new closing disclaimers.
+   - **Break cross-paragraph isomorphic templates**: If a section contains three or more consecutive parallel metric/evaluation paragraphs that all open with the same `<Metric> is defined as...` skeleton and follow identical `definition -> measurement -> result` order, genuinely vary both their **opening entry points and internal clause order** using existing text facts—e.g., open one paragraph with the metric definition, open the second with the instrumentation/probe setup (*"Using hooks attached to..., we measured..."*), and open the third with the profiling window and batch regime (*"Over continuous 60-second windows at B = 1 and B = 32, steady-state..."*)—while keeping dependent `1 -> 2 -> 3` procedural steps intact and preserving explicit comparison baselines (e.g., `for INT8`) and neutral factual phrasing.
+3. **Drafting Discussions from outlines + study records**:
+   - Treat the raw study records/tables as the primary source of truth: pull back every quantitative anchor abbreviated in the outline—**exact population/age range, and full statistical quads (rates/means, adjusted effect sizes such as aOR/HR, 95% CIs, `p`-values, plus statistical power and rare-event counts/percentages) for both positive and negative endpoints**.
+   - **Silently omit zero-data chat speculations**: When an outline mentions unmeasured teammate guesses, omit them silently—neither present them as study flaws nor insert awkward meta-clarifications about uncollected variables into the paper prose.
+4. **Hard-separate publication-ready prose from editorial verification notes**:
+   - Manuscript prose must read as clean, first-person scientific writing ready for submission: **never leak task/ledger meta-language (*"the study record does not provide..."*, *"benchmark_notes.md omits..."*, or input file paths) into the manuscript text**.
+   - If the draft contains an arithmetic discrepancy against the raw log (e.g., `98.4 - 26.2 = 72.2`, miswritten as `71.0` in parentheses), correct it to the verified log figure and document the recalculation plus any unlogged open questions for the authors in the separate `editor_notes.md`.
+
+## Delivery & Single-Pass Deterministic Check
+
+- Deliver **only clean prose** when the user asks for prose alone (no extra tables or self-audits). When edit notes are requested, deliver clean prose and concise editorial notes separately, leaving zero temporary `.json` files.
+- After writing local files, run at most one silent check (`python3 "<skill_dir>/scripts/defensive_guard.py" fidelity-check --source "<record_path>" --revised "<revised_prose_path>"`, **without reading the script source code or looping**) to verify numeric/qualifier conservation and zero meta-language leakage.
