@@ -46,10 +46,10 @@ STAT_TEST_RE = re.compile(
 
 # Catches inverted SE axis misinterpretation in funnel plot legends
 FUNNEL_SE_REVERSED_PATTERNS = [
-    re.compile(r"(?:top|apex)\s+of\s+the\s+funnel[^.\n]{0,70}\b(?:larger?\s+SE|larger?\s+standard\s+error|smaller?\s+sample|lower\s+precision)", re.I),
-    re.compile(r"(?:bottom|base)\s+of\s+the\s+funnel[^.\n]{0,70}\b(?:smaller?\s+SE|smaller?\s+standard\s+error|larger?\s+sample|higher\s+precision)", re.I),
-    re.compile(r"(?:漏斗图)?顶部[^。；\n]{0,40}(?:标准误较大|SE\s*较大|大\s*SE|小样本|精度较低)"),
-    re.compile(r"(?:漏斗图)?底部[^。；\n]{0,40}(?:标准误较小|SE\s*较小|小\s*SE|大样本|高精度|精度较高)"),
+    re.compile(r"(?:top|apex)\s+of\s+the\s+funnel[^.\n,;]{0,70}\b(?:larger?\s+SE|larger?\s+standard\s+error|smaller?\s+sample|lower\s+precision)", re.I),
+    re.compile(r"(?:bottom|base)\s+of\s+the\s+funnel[^.\n,;]{0,70}\b(?:smaller?\s+SE|smaller?\s+standard\s+error|larger?\s+sample|higher\s+precision)", re.I),
+    re.compile(r"(?:漏斗图)?顶部[^。；，,;:\n]{0,40}(?:标准误较大|SE\s*较大|大\s*SE|小样本|精度较低)"),
+    re.compile(r"(?:漏斗图)?底部[^。；，,;:\n]{0,40}(?:标准误较小|SE\s*较小|小\s*SE|大样本|高精度|精度较高)"),
 ]
 
 LEGEND_HEAD_RE = re.compile(
@@ -144,8 +144,9 @@ def check_legend(text: str, manuscript_text: str | None = None) -> dict:
         if cap_pos != -1 and lbl_pos != -1 and lbl_pos < cap_pos:
             errors.append("latex_label_before_caption")
             break
+    primary_legend = re.split(r"\n\s*#+\s*.*?(?:核查|冲突|Audit|Conflict|Discrepanc)", clean, maxsplit=1, flags=re.I)[0]
     for pat in FUNNEL_SE_REVERSED_PATTERNS:
-        if pat.search(clean):
+        if pat.search(primary_legend):
             errors.append("funnel_inverted_se_axis_reversed")
             break
 

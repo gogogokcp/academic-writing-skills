@@ -48,7 +48,7 @@ cp -R academic-writing-skills/skills/* ~/.agents/skills/
 
 ### 方式二：在玻尔科学空间导入独立 Skill
 
-1. 若只需单个功能：直接点击上方表格右侧对应的单包 `.zip` 下载，在玻尔科学空间 `Skills` 管理面板导入该压缩包即可。
+1. 若只需单个功能：直接点击上方表格右侧对应的单包 `.zip` 下载，在玻尔科学空间「技能」管理面板导入该压缩包即可。
 2. 若需一次拿齐 8 个独立文件夹：下载 [`releases/academic-writing-8-skills.zip`](releases/academic-writing-8-skills.zip)，解压后按需拖入对应文件夹。
 
 ### 方式三：安装可视化对比与投稿体检插件（玻尔科学空间 / DeepSeek Harness）

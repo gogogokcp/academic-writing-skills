@@ -10,6 +10,8 @@ license: MIT
 
 ## 一、六条数据与统计方法学硬红线
 
+> **本地审稿免联网铁律**：当用户提供的是本地草稿、统计汇总表或短篇 Meta 结果且未明确要求联网检索文献时，**直接依据内置方法学规范与本地数据完成审校与撰写，严禁自行联网抓取外部综述手册、软件文档或文献接口**（防止小样本短稿在无谓联网查证中耗尽轮次导致超时）。
+
 1. **程序化回算偏倚频数（禁肉眼心算）＋ 按综述亚型对号工具**：
    - 提供逐研究 `RoB 2`（D1–D5 + Overall）CSV/表格时，必先跑 `scripts/meta_results_guard.py rob2-audit` 精确算出各域 `Low / Some concerns / High` 频数及多域高风险重叠研究（彻底杜绝 D3/D4 域算错）；
    - 非 RCT 综述严格按设计对应工具与规范：非随机干预用 `ROBINS-I`、观察性研究用 `NOS`、诊断准确性（DTA）用 `QUADAS-2/3` ＋ 双变量/HSROC 模型（禁把灵敏度与特异度拆开单变量合并，发表偏倚用 `Deeks'` 漏斗图，报告遵循 `PRISMA-DTA`）。
@@ -39,7 +41,7 @@ license: MIT
 ## 三、标准交付（2 件套）与交稿前确定性门禁
 
 1. **洁净 PRISMA 结果正文 ＋ 配套图注**，以及 **精简「草稿冲突、统计自洽与 RoB 2 核算表」**（本地工作区文件任务将全部正式内容写入当前工作区 `.md` 文件，如 `meta_results_and_legends.md`，不留临时 JSON）；
-2. 交稿前静默执行 1 次 `python3 -X utf8 "<skill_dir>/scripts/meta_results_guard.py" text-check --rev "<终稿>"`（有 RoB 2 CSV 必跑 `rob2-audit --csv "<RoB表>"`，有待审草稿可跑 `draft-audit --draft "<原草稿>"`）。
+2. 交稿前静默执行 1 次 `python3 -X utf8 "<skill_dir>/scripts/meta_results_guard.py" text-check --rev "<终稿>"`（有 RoB 2 CSV 必跑 `rob2-audit --csv "<RoB表>"`，有待审草稿可跑 `draft-audit --draft "<原草稿>"`）；**严禁在面向用户的聊天回复中输出内部校验脚本名或英文通过状态词（如 `ok: true` / `pass`）**。
 
 ## 独立运行与免打扰交付约定（必读）
 - **禁止串载与禁止格式弹窗**：本 Skill 独立完成全部审修或核查，**严禁为了文档格式去额外加载内置 `academic-writing` 技能，严禁调用 `ask_user_question` 弹窗追问“玻尔文档还是 LaTeX”**。

@@ -39,7 +39,7 @@ AUDIT_OR_META_LEAK_RE = re.compile(
 
 
 def extract_numbers(text: str, ignore_years: bool = True) -> list[str]:
-    cleaned = CITE_RE.sub(" ", text)
+    cleaned = CITE_RE.sub(" ", text).replace(r"\%", "%")
     if ignore_years:
         cleaned = YEAR_RE.sub(" ", cleaned)
     return [m.group(0).lstrip("+") for m in NUM_RE.finditer(cleaned)]
