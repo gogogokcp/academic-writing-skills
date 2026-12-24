@@ -34,7 +34,7 @@ license: MIT
 ## 交付与单程静默核验
 
 - **完整产物落盘与零批注残留**：只要求正文时直接交付洁净成稿；要求“逐段替换稿与保真核对表”时，**必须将剥离了原稿 `[E01｜黄色高亮待改段]` 等编辑批注框的洁净逐段替换稿与完整保真核对表一并写入工作区 `.md` 文件（聊天粘贴直测时直接在回复中完整输出）**——切勿只在工作区留一份带编辑批注标签的半成品而把核对表只写在聊天框里！**严禁在工作区残留临时 `.json`/草稿文件，严禁在交付文本或聊天回复中提及脚本名、“单程保真校验/锁定段核验已通过”等内部流程口令或输入文件路径**。
-- **单程确定性核验（无需读脚本源码，最多调 1 次）**：直接命令行调用 `python3 -X utf8 "<skill_dir>/scripts/deai_guard.py" fidelity-check --source "<原稿路径>" --revised "<交付稿或/tmp草稿路径>"`（Word 涂黄判别直接调用 `python3 -X utf8 "<skill_dir>/scripts/deai_guard.py" docx-context --docx "<样稿.docx>"` 与 `audit-check --audit "<判别稿.md>" --ids C01,C02,C03`；**无需阅读脚本源码，也不要另写临时 Python 脚本解析 docx**）；无 `hard_issues` 直接收工交付，有 `hard_issues` 仅修正 1 次，不跑多轮循环。
+- **单程确定性核验（无需读脚本源码，最多调 1 次）**：直接命令行调用 `python3 -X utf8 "<skill_dir>/scripts/deai_guard.py" fidelity-check --source "<原稿路径>" --revised "<交付稿或/tmp草稿路径>"`（Word 涂黄判别直接调用 `python3 -X utf8 "<skill_dir>/scripts/deai_guard.py" docx-context --docx "<样稿.docx>"` 与 `audit-check --audit "<判别稿.md>" --ids <实际提取的全部高亮编号，如 C01,C02,...>`；**无需阅读脚本源码，也不要另写临时 Python 脚本解析 docx**）；无 `hard_issues` 直接收工交付，有 `hard_issues` 仅修正 1 次，不跑多轮循环。
 
 ## 典型改写与保留判例
 

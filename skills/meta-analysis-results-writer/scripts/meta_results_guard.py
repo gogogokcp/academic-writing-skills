@@ -37,10 +37,10 @@ EFFECT_CI_RE = re.compile(r"\b(?:OR|RR|HR|IRR|SMD|MD|WMD)\s*=?\s*[-+]?\d+(?:\.\d
 I2_RE = re.compile(r"(?:I\^?2|I²)\s*=\s*\d+(?:\.\d+)?%", re.I)
 
 FUNNEL_SE_REVERSED_PATTERNS = [
-    re.compile(r"(?:top|apex)\s+of\s+the\s+funnel[^.\n,;]{0,70}\b(?:larger?\s+SE|larger?\s+standard\s+error|smaller?\s+sample|lower\s+precision)", re.I),
-    re.compile(r"(?:bottom|base)\s+of\s+the\s+funnel[^.\n,;]{0,70}\b(?:smaller?\s+SE|smaller?\s+standard\s+error|larger?\s+sample|higher\s+precision)", re.I),
-    re.compile(r"(?:漏斗图)?顶部[^。；，,;:\n]{0,40}(?:标准误较大|SE\s*较大|大\s*SE|小样本|精度较低)"),
-    re.compile(r"(?:漏斗图)?底部[^。；，,;:\n]{0,40}(?:标准误较小|SE\s*较小|小\s*SE|大样本|高精度|精度较高)"),
+    re.compile(r"(?:top|apex)\s+of\s+the\s+funnel(?:(?!(?:\bbottom\b|\bbase\b|[.\n])).){0,70}\b(?:larger?\s+SE|larger?\s+standard\s+error|smaller?\s+sample|lower\s+precision)", re.I),
+    re.compile(r"(?:bottom|base)\s+of\s+the\s+funnel(?:(?!(?:\btop\b|\bapex\b|[.\n])).){0,70}\b(?:smaller?\s+SE|smaller?\s+standard\s+error|larger?\s+sample|higher\s+precision)", re.I),
+    re.compile(r"(?:漏斗图)?顶部(?:(?!(?:底部|[。；\n])).){0,40}(?:标准误较大|SE\s*较大|大\s*SE|小样本|精度较低)"),
+    re.compile(r"(?:漏斗图)?底部(?:(?!(?:顶部|[。；\n])).){0,40}(?:标准误较小|SE\s*较小|小\s*SE|大样本|高精度|精度较高)"),
 ]
 
 # Captures: measure (OR/RR/HR/IRR/SMD/MD/WMD), point estimate, 95% CI lower, 95% CI upper, optional p operator & p value
